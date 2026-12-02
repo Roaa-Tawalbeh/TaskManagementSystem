@@ -1,0 +1,241 @@
+﻿@model TaskManagementSystem.Models.MyTask
+
+<style>
+    .create-page-wrap {
+        padding-top: 12px;
+        padding-bottom: 32px;
+    }
+
+    .create-shell {
+        background: #f4f6f9;
+        border: 1px solid #e5e9f0;
+        border-radius: 18px;
+        padding: 24px 28px;
+    }
+
+    .create-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        padding-bottom: 16px;
+        margin-bottom: 20px;
+        border-bottom: 1px dashed #cbd5e1;
+    }
+
+    .create-field-box {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 11px 14px;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+        .create-field-box:focus-within {
+            border-color: #64748b;
+            box-shadow: 0 0 0 3px rgba(100, 116, 139, 0.12);
+        }
+
+        .create-field-box .form-label {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: #475569;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .create-field-box .form-control,
+        .create-field-box .form-select {
+            border: none;
+            padding: 2px 0;
+            background: transparent;
+            box-shadow: none !important;
+        }
+
+    .quick-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 8px;
+    }
+
+    .quick-pill {
+        border: 1px solid #e2e8f0;
+        background: #f8fafc;
+        color: #475569;
+        font-size: 0.72rem;
+        font-weight: 600;
+        padding: 2px 9px;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: all 0.15s ease;
+    }
+
+        .quick-pill:hover {
+            background: #e2e8f0;
+            color: #0f172a;
+        }
+
+    .yellow-pill {
+        border: 1.5px solid #eab308;
+        background: #fefce8;
+        color: #854d0e;
+    }
+
+        .yellow-pill:hover,
+        .yellow-pill.active-pill {
+            background: #fef08a;
+            border-color: #ca8a04;
+            color: #713f12;
+        }
+
+    .side-tip-card {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 16px;
+        padding: 20px;
+    }
+
+    .create-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 20px;
+        padding-top: 16px;
+        border-top: 1px dashed #cbd5e1;
+    }
+</style>
+
+<div class="container create-page-wrap">
+    <div class="row g-4 align-items-start">
+        <div class="col-lg-8">
+            <div class="create-shell">
+                <div class="create-header">
+                    <div>
+                        <h4 class="fw-bold text-dark mb-1">Add New Task</h4>
+                        <span class="text-muted small">Create a new task and link it to a project</span>
+                    </div>
+                    <a asp-action="Index" class="btn bg-white border text-secondary rounded-3 px-3 py-2 small fw-medium">
+                        ← Back to Tasks
+                    </a>
+                </div>
+
+                <form asp-action="Create" method="post">
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <div class="create-field-box">
+                                <label asp-for="Title" class="form-label">Title</label>
+                                <input asp-for="Title" class="form-control" placeholder="What needs to be done?" />
+                                <span asp-validation-for="Title" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <div class="create-field-box">
+                                <label asp-for="Description" class="form-label">Description</label>
+                                <textarea asp-for="Description" rows="3" class="form-control" placeholder="Add notes or context..."></textarea>
+                                <span asp-validation-for="Description" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="create-field-box">
+                                <label asp-for="DueDate" class="form-label">Due Date</label>
+                                <input asp-for="DueDate" type="date" class="form-control" />
+                                <span asp-validation-for="DueDate" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="create-field-box">
+                                <label asp-for="Priority" class="form-label">Priority</label>
+                                <input asp-for="Priority" id="priorityInput" class="form-control" placeholder="High / Medium / Low" />
+                                <div class="quick-pills">
+                                    <button type="button" class="quick-pill yellow-pill" data-target="priorityInput" data-val="High">High</button>
+                                    <button type="button" class="quick-pill yellow-pill" data-target="priorityInput" data-val="Medium">Medium</button>
+                                    <button type="button" class="quick-pill yellow-pill" data-target="priorityInput" data-val="Low">Low</button>
+                                </div>
+                                <span asp-validation-for="Priority" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="create-field-box">
+                                <label asp-for="Status" class="form-label">Status</label>
+                                <input asp-for="Status" id="statusInput" class="form-control" placeholder="Pending / Completed" />
+                                <div class="quick-pills">
+                                    <button type="button" class="quick-pill yellow-pill" data-target="statusInput" data-val="Pending">Pending</button>
+                                    <button type="button" class="quick-pill yellow-pill" data-target="statusInput" data-val="Completed">Completed</button>
+                                </div>
+                                <span asp-validation-for="Status" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <div class="create-field-box">
+                                <label asp-for="ProjectId" class="form-label">Project</label>
+                                <select asp-for="ProjectId" class="form-select" asp-items="ViewBag.Projects">
+                                    <option value="">-- Select Project --</option>
+                                </select>
+                                <span asp-validation-for="ProjectId" class="text-danger small"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="create-actions">
+                        <a asp-action="Index" class="btn btn-light border rounded-3 px-4">Cancel</a>
+                        <button type="submit" class="btn btn-warning rounded-3 px-4">Save Task</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="side-tip-card">
+                <h6 class="fw-bold text-dark mb-2">Quick Tips</h6>
+                <p class="text-muted small mb-3">
+                    Keep task titles clear and action-focused so they are easy to spot in the tasks list.
+                </p>
+                <ul class="list-unstyled small text-secondary mb-0">
+                    <li class="mb-2">• Click a priority or status pill to fill it quickly.</li>
+                    <li class="mb-2">• Choose a project to group related tasks together.</li>
+                    <li>• Set a due date if the task has a deadline.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        (function () {
+            document.querySelectorAll('.quick-pill').forEach(function (pill) {
+                pill.addEventListener('click', function () {
+                    var targetId = pill.getAttribute('data-target');
+                    var val = pill.getAttribute('data-val');
+
+                    if (targetId) {
+                        document.querySelectorAll('.quick-pill[data-target="' + targetId + '"]').forEach(function (p) {
+                            p.classList.remove('active-pill');
+                        });
+                    }
+
+                    if (pill.classList.contains('yellow-pill')) {
+                        pill.classList.add('active-pill');
+                    }
+
+                    if (targetId && val) {
+                        var input = document.getElementById(targetId);
+                        if (input) {
+                            input.setAttribute('value', val);
+                            if ('value' in input) {
+                                input['value'] = val;
+                            }
+                        }
+                    }
+                });
+            });
+        })();
+    </script>
+}

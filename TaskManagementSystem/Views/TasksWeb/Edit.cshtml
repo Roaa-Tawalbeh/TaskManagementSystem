@@ -1,0 +1,261 @@
+﻿@model TaskManagementSystem.Models.MyTask
+
+<style>
+    .edit-page-wrap {
+        padding-top: 12px;
+        padding-bottom: 32px;
+    }
+
+    .edit-shell {
+        background: #f4f6f9;
+        border: 1px solid #e5e9f0;
+        border-radius: 18px;
+        padding: 24px 28px;
+    }
+
+    .edit-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        padding-bottom: 16px;
+        margin-bottom: 20px;
+        border-bottom: 1px dashed #cbd5e1;
+    }
+
+    .edit-field-box {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 11px 14px;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+        .edit-field-box:focus-within {
+            border-color: #64748b;
+            box-shadow: 0 0 0 3px rgba(100, 116, 139, 0.12);
+        }
+
+        .edit-field-box .form-label {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: #475569;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .edit-field-box .form-control,
+        .edit-field-box .form-select {
+            border: none;
+            padding: 2px 0;
+            background: transparent;
+            box-shadow: none !important;
+        }
+
+    .quick-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 8px;
+    }
+
+    .quick-pill {
+        border: 1px solid #e2e8f0;
+        background: #f8fafc;
+        color: #475569;
+        font-size: 0.72rem;
+        font-weight: 600;
+        padding: 2px 9px;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: all 0.15s ease;
+    }
+
+        .quick-pill:hover {
+            background: #e2e8f0;
+            color: #0f172a;
+        }
+
+    .yellow-pill {
+        border: 1.5px solid #ffc107;
+        background: #fff8e1;
+        color: #7c5800;
+    }
+
+        .yellow-pill:hover,
+        .yellow-pill.active-pill {
+            background: #ffecb3;
+            border-color: #e0a800;
+            color: #5c4000;
+        }
+
+    .side-info-card {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 16px;
+        padding: 20px;
+    }
+
+    .edit-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 20px;
+        padding-top: 16px;
+        border-top: 1px dashed #cbd5e1;
+    }
+</style>
+
+<div class="container edit-page-wrap">
+    <div class="row g-4 align-items-start">
+        <div class="col-lg-8">
+            <div class="edit-shell">
+                <div class="edit-header">
+                    <div>
+                        <h4 class="fw-bold text-dark mb-1">Edit Task</h4>
+                        <span class="text-muted small">Update task details, status, or priority</span>
+                    </div>
+                    <a asp-action="Index" class="btn bg-white border text-secondary rounded-3 px-3 py-2 small fw-medium">
+                        ← Back to List
+                    </a>
+                </div>
+
+                <form asp-action="Edit" method="post">
+                    <input type="hidden" asp-for="Id" />
+
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <div class="edit-field-box">
+                                <label asp-for="Title" class="form-label">Title</label>
+                                <input asp-for="Title" class="form-control" placeholder="Task title" />
+                                <span asp-validation-for="Title" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <div class="edit-field-box">
+                                <label asp-for="Description" class="form-label">Description</label>
+                                <textarea asp-for="Description" rows="3" class="form-control" placeholder="Task description..."></textarea>
+                                <span asp-validation-for="Description" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="edit-field-box">
+                                <label asp-for="DueDate" class="form-label">Due Date</label>
+                                <input asp-for="DueDate" type="date" class="form-control" />
+                                <span asp-validation-for="DueDate" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="edit-field-box">
+                                <label asp-for="Priority" class="form-label">Priority</label>
+                                <input asp-for="Priority" id="editPriorityInput" class="form-control" placeholder="High / Medium / Low" />
+                                <div class="quick-pills">
+                                    <button type="button" class="quick-pill yellow-pill" data-target="editPriorityInput" data-val="High">High</button>
+                                    <button type="button" class="quick-pill yellow-pill" data-target="editPriorityInput" data-val="Medium">Medium</button>
+                                    <button type="button" class="quick-pill yellow-pill" data-target="editPriorityInput" data-val="Low">Low</button>
+                                </div>
+                                <span asp-validation-for="Priority" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="edit-field-box">
+                                <label asp-for="Status" class="form-label">Status</label>
+                                <input asp-for="Status" id="editStatusInput" class="form-control" placeholder="Pending / Completed" />
+                                <div class="quick-pills">
+                                    <button type="button" class="quick-pill yellow-pill" data-target="editStatusInput" data-val="Pending">Pending</button>
+                                    <button type="button" class="quick-pill yellow-pill" data-target="editStatusInput" data-val="Completed">Completed</button>
+                                </div>
+                                <span asp-validation-for="Status" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <div class="edit-field-box">
+                                <label asp-for="ProjectId" class="form-label">Project</label>
+                                <select asp-for="ProjectId" class="form-select" asp-items="ViewBag.Projects">
+                                    <option value="">-- Select Project --</option>
+                                </select>
+                                <span asp-validation-for="ProjectId" class="text-danger small"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="edit-actions">
+                        <a asp-action="Index" class="btn btn-light border rounded-3 px-4">Cancel</a>
+                        <button type="submit" class="btn btn-warning rounded-3 px-4">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="side-info-card">
+                <h6 class="fw-bold text-dark mb-2">Editing Tips</h6>
+                <p class="text-muted small mb-3">
+                    Review changes carefully before saving so your tasks board stays accurate.
+                </p>
+                <ul class="list-unstyled small text-secondary mb-0">
+                    <li class="mb-2">• Use the pills to update priority or status in one click.</li>
+                    <li class="mb-2">• Switch the project if the task moved to another workstream.</li>
+                    <li>• Click Back to List if you don't want to keep changes.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        (function () {
+            function syncActivePills() {
+                document.querySelectorAll('.quick-pill').forEach(function (pill) {
+                    var targetId = pill.getAttribute('data-target');
+                    var val = pill.getAttribute('data-val');
+                    if (!targetId || !val) {
+                        return;
+                    }
+                    var input = document.getElementById(targetId);
+                    if (input && 'value' in input && String(input['value']).toLowerCase() === val.toLowerCase()) {
+                        pill.classList.add('active-pill');
+                    } else {
+                        pill.classList.remove('active-pill');
+                    }
+                });
+            }
+
+            syncActivePills();
+
+            document.querySelectorAll('.quick-pill').forEach(function (pill) {
+                pill.addEventListener('click', function () {
+                    var targetId = pill.getAttribute('data-target');
+                    var val = pill.getAttribute('data-val');
+
+                    if (targetId) {
+                        document.querySelectorAll('.quick-pill[data-target="' + targetId + '"]').forEach(function (p) {
+                            p.classList.remove('active-pill');
+                        });
+                    }
+
+                    if (pill.classList.contains('yellow-pill')) {
+                        pill.classList.add('active-pill');
+                    }
+
+                    if (targetId && val) {
+                        var input = document.getElementById(targetId);
+                        if (input) {
+                            input.setAttribute('value', val);
+                            if ('value' in input) {
+                                input['value'] = val;
+                            }
+                        }
+                    }
+                });
+            });
+        })();
+    </script>
+}
